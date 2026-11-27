@@ -39,9 +39,21 @@ A machine learning web app that estimates residential property sale prices in Me
 | **Cross-validated R²** | 0.87 on log price (5-fold) |
 
 The model was selected after benchmarking against XGBoost, Gradient Boosting, Random Forest, Extra Trees, Decision Tree, and ElasticNet. LightGBM and XGBoost performed very similarly; LightGBM was chosen for deployment.
+| | | |
+|---|---|---|
+| Model	| Test RMSE (log price)	| Test R² |
+| XGBoost	| 0.19	| 0.87 |
+| LightGBM	| 0.19	| 0.87 |
+| Gradient Boosting	| 0.20	| 0.86 |
+| Random Forest	| 0.21	| 0.84 |
+| Extra Trees	| 0.21	| 0.83 |
+| Decision Tree	| 0.25	| 0.77 |
+| ElasticNet	| 0.27	| 0.73 |
+
+Comparison from the exploration notebook (3-fold GridSearchCV, earlier feature set); the deployed model is rebuilt by train_model.py.
 
 **Note**
-During testing phase, the number of car spaces was often not publicly available for many properties, and the current model would be skewed slightly in the case that the user defaults the value to 0 or leaves it at 1. To resolve this, the input box was edited to allow a None state, so if the user leaves it blank, it will pass np.nan into input_df for the Car column instead of an integer. In this case, LightGBM will treat it as a true "Unknown" rather than "Zero parking."
+Car-space counts are often not publicly available. If the user leaves the field blank, the app passes np.nan, which the pipeline fills with the training-set median instead of treating it as zero parking.
 
 ### Features Used by Importance
 
@@ -124,4 +136,6 @@ Requires `melbourne_model.pkl` and `model_features.json` in the same directory a
 
 ## License
 
-The code is released under the [MIT License](LICENSE). The dataset comes from Kaggle and has its own terms; see the dataset page linked above.
+The code is released under the [MIT License](LICENSE).
+
+`melb_data.csv` comes from the [Melbourne Housing Snapshot](https://www.kaggle.com/datasets/dansbecker/melbourne-housing-snapshot) on Kaggle (dansbecker) and is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): credit the source, non-commercial use only, and share adaptations under the same license. This project is a non-commercial portfolio project, and the dataset keeps its own license, separate from the MIT code license.
